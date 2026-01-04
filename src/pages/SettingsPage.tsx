@@ -4,11 +4,11 @@ import { User, Volume2, Vibrate, Trash2, Save } from 'lucide-react';
 import { Card, CardContent } from '../components/ui';
 import { Button, Modal } from '../components/ui';
 import { useUserStore, useRecordStore } from '../stores';
-import { TRAINING_MODES, GRID_SIZES } from '../constants';
+import { TRAINING_MODES } from '../constants';
 import type { TrainingMode, GridSize } from '../types';
 
 export function SettingsPage() {
-  const { settings, updateSettings, resetSettings } = useUserStore();
+  const { settings, updateSettings } = useUserStore();
   const { clearRecords, records } = useRecordStore();
   const [showClearConfirm, setShowClearConfirm] = useState(false);
   const [nickname, setNickname] = useState(settings.nickname);

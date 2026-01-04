@@ -4,7 +4,7 @@ import { Trophy, Medal } from 'lucide-react';
 import { Card, CardContent } from '../components/ui';
 import { useRecordStore } from '../stores';
 import { formatTime } from '../utils';
-import { TRAINING_MODES, GRID_SIZES } from '../constants';
+import { TRAINING_MODES } from '../constants';
 import type { TrainingMode, GridSize } from '../types';
 
 export function RankingPage() {

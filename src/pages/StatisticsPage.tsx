@@ -158,7 +158,7 @@ export function StatisticsPage() {
                         border: '1px solid #e2e8f0',
                         borderRadius: '8px',
                       }}
-                      formatter={(value: number) => [`${value}秒`, '用时']}
+                      formatter={(value) => [`${value}秒`, '用时']}
                     />
                     <Line
                       type="monotone"

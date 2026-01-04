@@ -4,6 +4,7 @@ import { Layout } from './components/layout';
 import {
   HomePage,
   TrainPage,
+  StroopPage,
   StatisticsPage,
   RankingPage,
   PlanPage,
@@ -35,6 +36,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/train" element={<TrainPage />} />
+          <Route path="/stroop" element={<StroopPage />} />
           <Route path="/statistics" element={<StatisticsPage />} />
           <Route path="/ranking" element={<RankingPage />} />
           <Route path="/plan" element={<PlanPage />} />

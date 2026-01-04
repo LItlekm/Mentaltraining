@@ -1,11 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Play, Trophy, Target, Flame } from 'lucide-react';
+import { Trophy, Target, Flame, Palette, Grid3X3 } from 'lucide-react';
 import { Button, Card, CardContent } from '../components/ui';
 import { useRecordStore, useUserStore } from '../stores';
 import { formatTime } from '../utils';
-import { TRAINING_MODES, GRID_SIZES } from '../constants';
-import type { TrainingMode, GridSize } from '../types';
+import { TRAINING_MODES } from '../constants';
+import type { GridSize } from '../types';
 
 export function HomePage() {
   const navigate = useNavigate();
@@ -28,23 +28,32 @@ export function HomePage() {
       >
         <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white border-none">
           <CardContent className="py-8">
-            <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-2xl font-bold mb-2">
-                  你好，{settings.nickname}
-                </h1>
-                <p className="text-blue-100">
-                  今天是训练的好日子，开始提升专注力吧！
-                </p>
-              </div>
+            <div className="mb-6">
+              <h1 className="text-2xl font-bold mb-2">
+                你好，{settings.nickname}
+              </h1>
+              <p className="text-blue-100">
+                今天是训练的好日子，开始提升专注力吧！
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
               <Button
                 variant="secondary"
                 size="lg"
-                leftIcon={<Play size={20} />}
+                leftIcon={<Grid3X3 size={20} />}
                 onClick={handleStartTraining}
                 className="bg-white text-blue-600 hover:bg-blue-50"
               >
-                开始训练
+                舒尔特表
+              </Button>
+              <Button
+                variant="secondary"
+                size="lg"
+                leftIcon={<Palette size={20} />}
+                onClick={() => navigate('/stroop')}
+                className="bg-white/90 text-purple-600 hover:bg-white"
+              >
+                Stroop训练
               </Button>
             </div>
           </CardContent>

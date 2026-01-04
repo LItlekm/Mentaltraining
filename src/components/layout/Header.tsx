@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Grid3X3,
+  Palette,
   BarChart3,
   Trophy,
   Calendar,
@@ -12,7 +13,8 @@ import {
 import { useState } from 'react';
 
 const navItems = [
-  { path: '/', label: '训练', icon: Grid3X3 },
+  { path: '/', label: '舒尔特', icon: Grid3X3 },
+  { path: '/stroop', label: 'Stroop', icon: Palette },
   { path: '/statistics', label: '统计', icon: BarChart3 },
   { path: '/ranking', label: '排行', icon: Trophy },
   { path: '/plan', label: '计划', icon: Calendar },

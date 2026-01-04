@@ -1,11 +1,12 @@
 import { create } from 'zustand';
-import type { Cell, TrainingMode, GridSize, GameStatus } from '../types';
+import type { Cell, TrainingMode, GridSize, GameStatus, DifficultyOptions } from '../types';
 import { generateSchulteTable } from '../utils';
 
 interface GameState {
   // 游戏配置
   mode: TrainingMode;
   size: GridSize;
+  difficultyOptions: DifficultyOptions;
 
   // 游戏状态
   status: GameStatus;
@@ -20,6 +21,7 @@ interface GameState {
   // 操作
   setMode: (mode: TrainingMode) => void;
   setSize: (size: GridSize) => void;
+  setDifficultyOptions: (options: Partial<DifficultyOptions>) => void;
   initGame: () => void;
   startGame: () => void;
   handleCellClick: (cell: Cell) => boolean;
@@ -32,6 +34,10 @@ export const useGameStore = create<GameState>((set, get) => ({
   // 初始配置
   mode: 'number',
   size: 5,
+  difficultyOptions: {
+    randomColors: false,
+    hideClickedState: false,
+  },
 
   // 初始状态
   status: 'idle',
@@ -45,9 +51,13 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   setSize: (size) => set({ size }),
 
+  setDifficultyOptions: (options) => set((state) => ({
+    difficultyOptions: { ...state.difficultyOptions, ...options },
+  })),
+
   initGame: () => {
-    const { mode, size } = get();
-    const cells = generateSchulteTable(size, mode);
+    const { mode, size, difficultyOptions } = get();
+    const cells = generateSchulteTable(size, mode, difficultyOptions);
     set({
       status: 'ready',
       cells,
@@ -66,7 +76,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   handleCellClick: (cell) => {
-    const { status, currentIndex, mode, size, cells } = get();
+    const { status, currentIndex, size } = get();
 
     if (status !== 'playing') return false;
 

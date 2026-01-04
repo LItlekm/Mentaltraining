@@ -1,6 +1,27 @@
 import { v4 as uuidv4 } from 'uuid';
-import type { Cell, TrainingMode, GridSize } from '../types';
+import type { Cell, TrainingMode, GridSize, DifficultyOptions } from '../types';
 import { COLORS, STROOP_WORDS, STROOP_COLORS } from '../constants';
+
+// 随机颜色数组
+const RANDOM_COLORS = [
+  '#ef4444', // red
+  '#f97316', // orange
+  '#eab308', // yellow
+  '#22c55e', // green
+  '#06b6d4', // cyan
+  '#3b82f6', // blue
+  '#8b5cf6', // violet
+  '#ec4899', // pink
+  '#6366f1', // indigo
+  '#14b8a6', // teal
+];
+
+/**
+ * 获取随机颜色
+ */
+function getRandomColor(): string {
+  return RANDOM_COLORS[Math.floor(Math.random() * RANDOM_COLORS.length)];
+}
 
 /**
  * Fisher-Yates 洗牌算法
@@ -17,15 +38,21 @@ export function shuffle<T>(array: T[]): T[] {
 /**
  * 生成舒尔特表数据
  */
-export function generateSchulteTable(size: GridSize, mode: TrainingMode): Cell[] {
+export function generateSchulteTable(
+  size: GridSize,
+  mode: TrainingMode,
+  options?: DifficultyOptions
+): Cell[] {
   const count = size * size;
   let cells: Cell[] = [];
+  const useRandomColors = options?.randomColors && (mode === 'number' || mode === 'letter');
 
   switch (mode) {
     case 'number':
       cells = Array.from({ length: count }, (_, i) => ({
         id: i,
         value: String(i + 1),
+        color: useRandomColors ? getRandomColor() : undefined,
       }));
       break;
 
@@ -33,6 +60,7 @@ export function generateSchulteTable(size: GridSize, mode: TrainingMode): Cell[]
       cells = Array.from({ length: count }, (_, i) => ({
         id: i,
         value: String.fromCharCode(65 + i), // A-Z
+        color: useRandomColors ? getRandomColor() : undefined,
       }));
       break;
 
@@ -47,7 +75,7 @@ export function generateSchulteTable(size: GridSize, mode: TrainingMode): Cell[]
     case 'stroop':
       cells = Array.from({ length: count }, (_, i) => {
         const wordIndex = i % STROOP_WORDS.length;
-        let colorIndex = (wordIndex + 1 + Math.floor(Math.random() * (STROOP_COLORS.length - 1))) % STROOP_COLORS.length;
+        const colorIndex = (wordIndex + 1 + Math.floor(Math.random() * (STROOP_COLORS.length - 1))) % STROOP_COLORS.length;
         return {
           id: i,
           value: STROOP_WORDS[wordIndex],

@@ -14,6 +14,7 @@ export function TrainPage() {
   const {
     mode,
     size,
+    difficultyOptions,
     status,
     cells,
     currentIndex,
@@ -22,6 +23,7 @@ export function TrainPage() {
     endTime,
     setMode,
     setSize,
+    setDifficultyOptions,
     initGame,
     startGame,
     handleCellClick,
@@ -121,8 +123,10 @@ export function TrainPage() {
                 <ModeSelector
                   mode={mode}
                   size={size}
+                  difficultyOptions={difficultyOptions}
                   onModeChange={setMode}
                   onSizeChange={setSize}
+                  onDifficultyChange={setDifficultyOptions}
                 />
 
                 <Button
@@ -181,6 +185,7 @@ export function TrainPage() {
               currentIndex={currentIndex}
               onCellClick={onCellClick}
               disabled={status !== 'playing'}
+              hideClickedState={difficultyOptions.hideClickedState}
             />
 
             {/* 控制按钮 */}

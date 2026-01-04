@@ -10,7 +10,7 @@ interface TimerProps {
 
 export function Timer({ isRunning, startTime, onTimeUpdate, className = '' }: TimerProps) {
   const [displayTime, setDisplayTime] = useState(0);
-  const animationRef = useRef<number>();
+  const animationRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     if (isRunning && startTime !== null) {

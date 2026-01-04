@@ -1,4 +1,4 @@
-import type { TrainingMode, GridSize } from '../types';
+import type { TrainingMode, GridSize, StroopGameMode, StroopColor } from '../types';
 
 // 训练模式配置
 export const TRAINING_MODES: Record<TrainingMode, { name: string; description: string }> = {
@@ -69,3 +69,40 @@ export const DEFAULT_TRAINING_PLAN = {
   streak: 0,
   lastTrainDate: '',
 };
+
+// ==================== Stroop 训练配置 ====================
+
+// Stroop 训练模式配置
+export const STROOP_GAME_MODES: Record<StroopGameMode, { name: string; description: string }> = {
+  classic: {
+    name: '经典模式',
+    description: '完成20轮，统计用时和准确率',
+  },
+  timed: {
+    name: '限时模式',
+    description: '60秒内尽可能多答对',
+  },
+  endless: {
+    name: '无尽模式',
+    description: '答错即结束，挑战连续正确数',
+  },
+};
+
+// Stroop 颜色配置（带中文名称）
+export const STROOP_COLOR_OPTIONS: StroopColor[] = [
+  { name: '红', value: '#ef4444' },
+  { name: '蓝', value: '#3b82f6' },
+  { name: '绿', value: '#22c55e' },
+  { name: '黄', value: '#eab308' },
+  { name: '紫', value: '#a855f7' },
+  { name: '橙', value: '#f97316' },
+];
+
+// Stroop 默认设置
+export const STROOP_DEFAULTS = {
+  classicRounds: 20,      // 经典模式轮数
+  timedDuration: 60000,   // 限时模式时长（毫秒）
+};
+
+// Stroop 本地存储键
+export const STROOP_STORAGE_KEY = 'stroop_training_records';

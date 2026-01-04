@@ -44,6 +44,12 @@ export interface TrainingPlan {
 // 游戏状态
 export type GameStatus = 'idle' | 'ready' | 'playing' | 'paused' | 'completed';
 
+// 难度选项
+export interface DifficultyOptions {
+  randomColors: boolean;      // 数字随机颜色
+  hideClickedState: boolean;  // 点击后不改变样式
+}
+
 // 训练结果
 export interface TrainingResult {
   duration: number;
@@ -59,4 +65,36 @@ export interface Statistics {
   averageTime: number;
   bestTimes: Record<string, number>; // key: `${mode}-${size}`
   recentGames: TrainingRecord[];
+}
+
+// ==================== Stroop 训练类型 ====================
+
+// Stroop 训练模式
+export type StroopGameMode = 'classic' | 'timed' | 'endless';
+
+// Stroop 游戏状态
+export type StroopStatus = 'idle' | 'playing' | 'completed';
+
+// Stroop 题目
+export interface StroopQuestion {
+  word: string;           // 显示的文字（如"红"）
+  textColor: string;      // 文字颜色（如蓝色的hex值）
+  correctColorName: string; // 正确答案的颜色名（如"蓝"）
+}
+
+// Stroop 颜色选项
+export interface StroopColor {
+  name: string;     // 颜色名称（如"红"）
+  value: string;    // 颜色值（如"#ef4444"）
+}
+
+// Stroop 训练记录
+export interface StroopRecord {
+  id: string;
+  mode: StroopGameMode;
+  score: number;          // 正确数
+  errors: number;         // 错误数
+  totalRounds: number;    // 总轮数
+  averageReactionTime: number; // 平均反应时间（毫秒）
+  timestamp: number;
 }

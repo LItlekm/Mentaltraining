@@ -7,6 +7,7 @@ interface SchulteGridProps {
   currentIndex: number;
   onCellClick: (cell: Cell) => void;
   disabled?: boolean;
+  hideClickedState?: boolean; // 是否隐藏点击后的状态变化
 }
 
 export function SchulteGrid({
@@ -15,6 +16,7 @@ export function SchulteGrid({
   currentIndex,
   onCellClick,
   disabled = false,
+  hideClickedState = false,
 }: SchulteGridProps) {
   // 根据网格大小计算单元格尺寸
   const getCellSize = () => {
@@ -43,6 +45,8 @@ export function SchulteGrid({
     >
       {cells.map((cell) => {
         const isClicked = cell.id < currentIndex;
+        // 如果开启隐藏点击状态，则不显示已点击的视觉效果
+        const showClickedStyle = isClicked && !hideClickedState;
 
         return (
           <motion.button
@@ -57,15 +61,16 @@ export function SchulteGrid({
               transition-all duration-200
               select-none
               ${
-                isClicked
+                showClickedStyle
                   ? 'bg-green-100 text-green-400 cursor-default'
                   : 'bg-white shadow-sm hover:shadow-md hover:bg-slate-50 cursor-pointer active:bg-slate-100'
               }
               ${disabled ? 'cursor-not-allowed opacity-50' : ''}
+              ${isClicked && hideClickedState ? 'cursor-default' : ''}
             `}
             style={{
-              color: isClicked ? undefined : cell.color,
-              backgroundColor: isClicked ? undefined : cell.backgroundColor,
+              color: showClickedStyle ? undefined : cell.color,
+              backgroundColor: showClickedStyle ? undefined : cell.backgroundColor,
             }}
           >
             {cell.value}

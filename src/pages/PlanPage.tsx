@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Target, Flame, Calendar, Edit3, Check } from 'lucide-react';
 import { Card, CardContent } from '../components/ui';
-import { Button } from '../components/ui';
 import { useUserStore, useRecordStore } from '../stores';
 
 export function PlanPage() {
