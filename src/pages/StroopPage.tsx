@@ -91,43 +91,48 @@ export function StroopPage() {
   return (
     <div className="min-h-[calc(100vh-4rem)] flex flex-col">
       {/* 顶部信息栏 */}
-      <div className="flex items-center justify-between mb-6">
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="flex items-center justify-between mb-6"
+      >
         <button
           onClick={() => {
             resetGame();
             navigate('/');
           }}
-          className="flex items-center gap-2 text-slate-600 hover:text-slate-800"
+          className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors"
         >
           <ArrowLeft size={20} />
           <span>返回</span>
         </button>
 
         <div className="text-center">
-          <div className="font-medium text-slate-800">Stroop 训练</div>
+          <div className="font-display font-medium text-white">Stroop 训练</div>
           <div className="text-sm text-slate-500">
             {STROOP_GAME_MODES[mode].name}
           </div>
         </div>
 
         <div className="w-20" />
-      </div>
+      </motion.div>
 
       <AnimatePresence mode="wait">
         {/* 准备界面 */}
         {status === 'idle' && (
           <motion.div
             key="setup"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, y: -20, filter: 'blur(10px)' }}
+            transition={{ duration: 0.4 }}
             className="flex-1 flex flex-col items-center justify-center"
           >
             <Card className="w-full max-w-md">
               <CardContent className="space-y-6">
                 {/* 模式选择 */}
                 <div>
-                  <h3 className="text-sm font-medium text-slate-600 mb-3">选择模式</h3>
+                  <h3 className="text-sm font-medium text-slate-400 mb-3">选择模式</h3>
                   <div className="space-y-2">
                     {(Object.keys(STROOP_GAME_MODES) as StroopGameMode[]).map((m) => (
                       <button
@@ -137,12 +142,12 @@ export function StroopPage() {
                           w-full p-3 rounded-xl text-left transition-all
                           ${
                             mode === m
-                              ? 'bg-purple-50 border-2 border-purple-500'
-                              : 'bg-white border-2 border-slate-100 hover:border-slate-200'
+                              ? 'bg-purple-500/20 border border-purple-500/50 shadow-lg shadow-purple-500/10'
+                              : 'bg-white/5 border border-white/10 hover:border-white/20 hover:bg-white/10'
                           }
                         `}
                       >
-                        <div className="font-medium text-slate-800">
+                        <div className={`font-medium ${mode === m ? 'text-purple-300' : 'text-slate-200'}`}>
                           {STROOP_GAME_MODES[m].name}
                         </div>
                         <div className="text-xs text-slate-500 mt-1">
@@ -154,11 +159,11 @@ export function StroopPage() {
                 </div>
 
                 {/* 游戏说明 */}
-                <div className="p-4 bg-slate-50 rounded-xl">
-                  <h4 className="font-medium text-slate-700 mb-2">游戏规则</h4>
-                  <p className="text-sm text-slate-600">
+                <div className="p-4 bg-white/5 rounded-xl border border-white/10">
+                  <h4 className="font-medium text-slate-200 mb-2">游戏规则</h4>
+                  <p className="text-sm text-slate-400">
                     屏幕会显示一个颜色词，但文字的颜色与词义不同。
-                    请点击<strong>文字的实际颜色</strong>，而不是词义。
+                    请点击<strong className="text-white">文字的实际颜色</strong>，而不是词义。
                   </p>
                 </div>
 
@@ -179,18 +184,19 @@ export function StroopPage() {
         {status === 'playing' && currentQuestion && (
           <motion.div
             key="playing"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.95, filter: 'blur(10px)' }}
+            animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, scale: 0.95, filter: 'blur(10px)' }}
+            transition={{ duration: 0.4 }}
             className="flex-1 flex flex-col items-center justify-center"
           >
             {/* 进度信息 */}
             <div className="mb-8 text-center">
-              <div className="text-lg font-medium text-slate-700">
+              <div className="text-lg font-medium text-white font-mono">
                 {getProgressInfo()}
               </div>
-              <div className="text-sm text-slate-500 mt-1">
-                正确: {score} | 错误: {errors}
+              <div className="text-sm text-slate-400 mt-1">
+                正确: <span className="text-emerald-400 font-mono">{score}</span> | 错误: <span className="text-rose-400 font-mono">{errors}</span>
               </div>
             </div>
 
@@ -198,8 +204,8 @@ export function StroopPage() {
             <StroopCard question={currentQuestion} />
 
             {/* 提示文字 */}
-            <div className="mt-6 mb-4 text-slate-500">
-              请点击文字的<span className="font-medium text-slate-700">颜色</span>
+            <div className="mt-6 mb-4 text-slate-400">
+              请点击文字的<span className="font-medium text-white">颜色</span>
             </div>
 
             {/* 颜色按钮 */}
@@ -211,9 +217,10 @@ export function StroopPage() {
         {status === 'completed' && (
           <motion.div
             key="completed"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, y: -20, filter: 'blur(10px)' }}
+            transition={{ duration: 0.5 }}
             className="flex-1 flex items-center justify-center"
           >
             <Card className="w-full max-w-md">

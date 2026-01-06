@@ -23,7 +23,7 @@ export function ModeSelector({
     <div className="space-y-6">
       {/* 模式选择 */}
       <div>
-        <h3 className="text-sm font-medium text-slate-600 mb-3">训练模式</h3>
+        <h3 className="text-sm font-medium text-slate-400 mb-3">训练模式</h3>
         <div className="grid grid-cols-2 gap-2">
           {(Object.keys(TRAINING_MODES) as TrainingMode[]).map((m) => (
             <button
@@ -33,12 +33,12 @@ export function ModeSelector({
                 relative p-3 rounded-xl text-left transition-all
                 ${
                   mode === m
-                    ? 'bg-blue-50 border-2 border-blue-500'
-                    : 'bg-white border-2 border-slate-100 hover:border-slate-200'
+                    ? 'bg-indigo-500/20 border border-indigo-500/50 shadow-lg shadow-indigo-500/10'
+                    : 'bg-white/5 border border-white/10 hover:border-white/20 hover:bg-white/10'
                 }
               `}
             >
-              <div className="font-medium text-slate-800">
+              <div className={`font-medium ${mode === m ? 'text-indigo-300' : 'text-slate-200'}`}>
                 {TRAINING_MODES[m].name}
               </div>
               <div className="text-xs text-slate-500 mt-1">
@@ -47,7 +47,7 @@ export function ModeSelector({
               {mode === m && (
                 <motion.div
                   layoutId="mode-indicator"
-                  className="absolute top-2 right-2 w-2 h-2 bg-blue-500 rounded-full"
+                  className="absolute top-2 right-2 w-2 h-2 bg-indigo-400 rounded-full shadow-lg shadow-indigo-400/50"
                 />
               )}
             </button>
@@ -57,7 +57,7 @@ export function ModeSelector({
 
       {/* 难度选择 */}
       <div>
-        <h3 className="text-sm font-medium text-slate-600 mb-3">难度等级</h3>
+        <h3 className="text-sm font-medium text-slate-400 mb-3">难度等级</h3>
         <div className="flex gap-2">
           {(Object.keys(GRID_SIZES) as unknown as GridSize[]).map((s) => {
             const sizeNum = Number(s) as GridSize;
@@ -69,12 +69,12 @@ export function ModeSelector({
                   flex-1 py-3 px-4 rounded-xl text-center transition-all
                   ${
                     size === sizeNum
-                      ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/30'
-                      : 'bg-white text-slate-600 border-2 border-slate-100 hover:border-slate-200'
+                      ? 'bg-gradient-to-r from-indigo-500 to-purple-500 text-white shadow-lg shadow-indigo-500/30'
+                      : 'bg-white/5 text-slate-300 border border-white/10 hover:border-white/20 hover:bg-white/10'
                   }
                 `}
               >
-                <div className="font-bold">{s}×{s}</div>
+                <div className="font-bold font-mono">{s}×{s}</div>
                 <div className="text-xs mt-1 opacity-80">
                   {GRID_SIZES[sizeNum].cells}格
                 </div>
@@ -87,19 +87,19 @@ export function ModeSelector({
       {/* 增强难度选项 - 数字/字母/颜色干扰模式 */}
       {(mode === 'number' || mode === 'letter' || mode === 'stroop') && (
         <div>
-          <h3 className="text-sm font-medium text-slate-600 mb-3">增强难度</h3>
+          <h3 className="text-sm font-medium text-slate-400 mb-3">增强难度</h3>
           <div className="space-y-3">
             {/* 随机颜色开关 - 仅数字和字母模式 */}
             {(mode === 'number' || mode === 'letter') && (
-              <div className="flex items-center justify-between p-3 bg-white rounded-xl border-2 border-slate-100">
+              <div className="flex items-center justify-between p-3 bg-white/5 rounded-xl border border-white/10">
                 <div>
-                  <div className="font-medium text-slate-800">随机颜色</div>
+                  <div className="font-medium text-slate-200">随机颜色</div>
                   <div className="text-xs text-slate-500">每个{mode === 'number' ? '数字' : '字母'}显示不同颜色</div>
                 </div>
                 <button
                   onClick={() => onDifficultyChange({ randomColors: !difficultyOptions.randomColors })}
                   className={`relative w-12 h-7 rounded-full transition-colors ${
-                    difficultyOptions.randomColors ? 'bg-blue-500' : 'bg-slate-200'
+                    difficultyOptions.randomColors ? 'bg-indigo-500' : 'bg-white/10'
                   }`}
                 >
                   <motion.div
@@ -112,15 +112,15 @@ export function ModeSelector({
             )}
 
             {/* 隐藏点击状态开关 - 所有支持的模式 */}
-            <div className="flex items-center justify-between p-3 bg-white rounded-xl border-2 border-slate-100">
+            <div className="flex items-center justify-between p-3 bg-white/5 rounded-xl border border-white/10">
               <div>
-                <div className="font-medium text-slate-800">隐藏已点击</div>
+                <div className="font-medium text-slate-200">隐藏已点击</div>
                 <div className="text-xs text-slate-500">点击后格子样式不变，需要记忆</div>
               </div>
               <button
                 onClick={() => onDifficultyChange({ hideClickedState: !difficultyOptions.hideClickedState })}
                 className={`relative w-12 h-7 rounded-full transition-colors ${
-                  difficultyOptions.hideClickedState ? 'bg-blue-500' : 'bg-slate-200'
+                  difficultyOptions.hideClickedState ? 'bg-indigo-500' : 'bg-white/10'
                 }`}
               >
                 <motion.div

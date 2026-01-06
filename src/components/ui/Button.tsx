@@ -10,19 +10,40 @@ interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'size'> {
   isLoading?: boolean;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
+  glow?: boolean;
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: 'bg-blue-500 text-white hover:bg-blue-600 active:bg-blue-700',
-  secondary: 'bg-slate-200 text-slate-800 hover:bg-slate-300 active:bg-slate-400',
-  outline: 'border-2 border-blue-500 text-blue-500 hover:bg-blue-50 active:bg-blue-100',
-  ghost: 'text-slate-600 hover:bg-slate-100 active:bg-slate-200',
+  primary: `
+    bg-gradient-to-r from-indigo-500 to-purple-500
+    text-white font-medium
+    shadow-lg shadow-indigo-500/25
+    hover:shadow-xl hover:shadow-indigo-500/40
+    hover:from-indigo-400 hover:to-purple-400
+    active:from-indigo-600 active:to-purple-600
+  `,
+  secondary: `
+    bg-white/5 text-slate-200
+    border border-white/10
+    hover:bg-white/10 hover:border-white/20
+    active:bg-white/5
+  `,
+  outline: `
+    border-2 border-indigo-500/50 text-indigo-400
+    hover:bg-indigo-500/10 hover:border-indigo-400
+    active:bg-indigo-500/20
+  `,
+  ghost: `
+    text-slate-400
+    hover:text-slate-200 hover:bg-white/5
+    active:bg-white/10
+  `,
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'px-3 py-1.5 text-sm',
-  md: 'px-4 py-2 text-base',
-  lg: 'px-6 py-3 text-lg',
+  sm: 'px-3 py-1.5 text-sm rounded-lg',
+  md: 'px-5 py-2.5 text-base rounded-xl',
+  lg: 'px-7 py-3.5 text-lg rounded-xl',
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -33,6 +54,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       isLoading = false,
       leftIcon,
       rightIcon,
+      glow = false,
       children,
       disabled,
       className = '',
@@ -43,15 +65,18 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <motion.button
         ref={ref}
+        whileHover={{ scale: 1.02, y: -2 }}
         whileTap={{ scale: 0.98 }}
+        transition={{ type: 'spring', stiffness: 400, damping: 25 }}
         disabled={disabled || isLoading}
         className={`
           inline-flex items-center justify-center gap-2
-          font-medium rounded-lg
-          transition-colors duration-200
-          disabled:opacity-50 disabled:cursor-not-allowed
+          font-medium
+          transition-all duration-300
+          disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:y-0
           ${variantStyles[variant]}
           ${sizeStyles[size]}
+          ${glow && variant === 'primary' ? 'animate-pulse-glow' : ''}
           ${className}
         `}
         {...props}

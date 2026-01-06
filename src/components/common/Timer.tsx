@@ -39,7 +39,7 @@ export function Timer({ isRunning, startTime, onTimeUpdate, className = '' }: Ti
   }, [isRunning, startTime]);
 
   return (
-    <div className={`font-mono text-3xl font-bold text-slate-800 ${className}`}>
+    <div className={`font-mono text-4xl font-bold text-white ${className}`}>
       {formatTime(displayTime)}
     </div>
   );

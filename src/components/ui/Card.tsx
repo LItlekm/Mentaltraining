@@ -4,15 +4,25 @@ import { motion, type HTMLMotionProps } from 'framer-motion';
 interface CardProps extends HTMLMotionProps<'div'> {
   children: ReactNode;
   hover?: boolean;
+  glow?: boolean;
 }
 
-export function Card({ children, hover = false, className = '', ...props }: CardProps) {
+export function Card({ children, hover = false, glow = false, className = '', ...props }: CardProps) {
   return (
     <motion.div
-      whileHover={hover ? { y: -2, boxShadow: '0 8px 30px rgba(0, 0, 0, 0.12)' } : undefined}
+      whileHover={
+        hover
+          ? {
+              y: -4,
+              boxShadow: '0 0 40px rgba(99, 102, 241, 0.15)',
+              borderColor: 'rgba(255, 255, 255, 0.15)',
+            }
+          : undefined
+      }
+      transition={{ duration: 0.2 }}
       className={`
-        bg-white rounded-xl shadow-sm
-        border border-slate-100
+        glass-card
+        ${glow ? 'animate-pulse-glow' : ''}
         ${className}
       `}
       {...props}
@@ -29,7 +39,7 @@ interface CardHeaderProps {
 
 export function CardHeader({ children, className = '' }: CardHeaderProps) {
   return (
-    <div className={`px-6 py-4 border-b border-slate-100 ${className}`}>
+    <div className={`px-6 py-4 border-b border-white/5 ${className}`}>
       {children}
     </div>
   );
@@ -51,7 +61,7 @@ interface CardFooterProps {
 
 export function CardFooter({ children, className = '' }: CardFooterProps) {
   return (
-    <div className={`px-6 py-4 border-t border-slate-100 ${className}`}>
+    <div className={`px-6 py-4 border-t border-white/5 ${className}`}>
       {children}
     </div>
   );

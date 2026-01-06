@@ -12,21 +12,31 @@ export function ColorButtons({ onColorClick, disabled = false }: ColorButtonsPro
       {STROOP_COLOR_OPTIONS.map((color, index) => (
         <motion.button
           key={color.name}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: index * 0.05 }}
-          whileTap={{ scale: 0.95 }}
+          initial={{ opacity: 0, y: 20, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ delay: index * 0.05, type: 'spring', stiffness: 300 }}
+          whileHover={
+            !disabled
+              ? {
+                  scale: 1.08,
+                  y: -4,
+                  boxShadow: `0 0 30px ${color.value}60`,
+                }
+              : undefined
+          }
+          whileTap={!disabled ? { scale: 0.95 } : undefined}
           onClick={() => !disabled && onColorClick(color.name)}
           disabled={disabled}
           className={`
             w-20 h-16 rounded-xl font-bold text-lg
-            shadow-md transition-all duration-200
-            ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0'}
+            transition-all duration-200
+            border border-white/10
+            ${disabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'}
           `}
           style={{
-            backgroundColor: color.value,
-            color: '#ffffff',
-            textShadow: '0 1px 2px rgba(0,0,0,0.3)',
+            backgroundColor: `${color.value}20`,
+            color: color.value,
+            boxShadow: `0 0 20px ${color.value}30, inset 0 0 20px ${color.value}10`,
           }}
         >
           {color.name}

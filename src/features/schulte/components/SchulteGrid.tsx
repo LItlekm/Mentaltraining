@@ -7,7 +7,7 @@ interface SchulteGridProps {
   currentIndex: number;
   onCellClick: (cell: Cell) => void;
   disabled?: boolean;
-  hideClickedState?: boolean; // 是否隐藏点击后的状态变化
+  hideClickedState?: boolean;
 }
 
 export function SchulteGrid({
@@ -38,34 +38,50 @@ export function SchulteGrid({
 
   return (
     <div
-      className="inline-grid gap-1 p-2 bg-slate-100 rounded-xl"
+      className="inline-grid gap-2 p-4 glass-card"
       style={{
         gridTemplateColumns: `repeat(${size}, 1fr)`,
       }}
     >
-      {cells.map((cell) => {
+      {cells.map((cell, index) => {
         const isClicked = cell.id < currentIndex;
-        // 如果开启隐藏点击状态，则不显示已点击的视觉效果
         const showClickedStyle = isClicked && !hideClickedState;
 
         return (
           <motion.button
             key={cell.id}
-            whileTap={{ scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: index * 0.02, duration: 0.3 }}
+            whileHover={
+              !disabled && !isClicked
+                ? {
+                    scale: 1.05,
+                    boxShadow: '0 0 25px rgba(99, 102, 241, 0.4)',
+                    borderColor: 'rgba(99, 102, 241, 0.5)',
+                  }
+                : undefined
+            }
+            whileTap={!disabled && !isClicked ? { scale: 0.95 } : undefined}
             onClick={() => !disabled && !isClicked && onCellClick(cell)}
             disabled={disabled || isClicked}
             className={`
               ${getCellSize()}
               flex items-center justify-center
-              font-bold rounded-lg
+              font-bold rounded-xl
               transition-all duration-200
               select-none
+              border
               ${
                 showClickedStyle
-                  ? 'bg-green-100 text-green-400 cursor-default'
-                  : 'bg-white shadow-sm hover:shadow-md hover:bg-slate-50 cursor-pointer active:bg-slate-100'
+                  ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-400 cursor-default shadow-[0_0_20px_rgba(16,185,129,0.3)]'
+                  : `
+                    bg-white/5 border-white/10 text-slate-100
+                    hover:bg-indigo-500/20 hover:border-indigo-500/50
+                    cursor-pointer
+                  `
               }
-              ${disabled ? 'cursor-not-allowed opacity-50' : ''}
+              ${disabled ? 'cursor-not-allowed opacity-40' : ''}
               ${isClicked && hideClickedState ? 'cursor-default' : ''}
             `}
             style={{

@@ -64,26 +64,28 @@ export function Modal({
 
           {/* 模态框内容 */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.95, y: 20, filter: 'blur(10px)' }}
+            animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, scale: 0.95, y: 20, filter: 'blur(10px)' }}
             transition={{ type: 'spring', duration: 0.3 }}
             className={`
               relative w-full ${sizeStyles[size]}
-              bg-white rounded-2xl shadow-xl
+              bg-slate-900/95 backdrop-blur-xl rounded-2xl
+              border border-white/10
+              shadow-2xl shadow-black/50
               overflow-hidden
             `}
           >
             {/* 标题栏 */}
             {(title || showCloseButton) && (
-              <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
                 {title && (
-                  <h2 className="text-lg font-semibold text-slate-800">{title}</h2>
+                  <h2 className="text-lg font-display font-semibold text-white">{title}</h2>
                 )}
                 {showCloseButton && (
                   <button
                     onClick={onClose}
-                    className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+                    className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
                   >
                     <X size={20} />
                   </button>
